@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cerita Kita</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #244c57;
+  color: white;
+  text-align: center;
+}
+
+/* ===== LOCK SCREEN ===== */
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#lockScreen h1 {
+  font-size: 34px;
+  animation: bounce 1.2s infinite;
+}
+
+#lockScreen p {
+  margin-top: 10px;
+}
+
+#lockScreen input {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  text-align: center;
+}
+
+#lockScreen button {
+  margin-top: 15px;
+  padding: 10px 22px;
+  border-radius: 20px;
+  border: none;
+  background: white;
+  color: #ff6b81;
+  font-weight: bold;
+}
+
+#error {
+  margin-top: 10px;
+  color: red;
+}
+
+/* ===== INTRO ===== */
+#intro {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#intro h1 {
+  font-size: 36px;
+  animation: bounce 1.2s infinite;
+}
+
+#intro p {
+  margin-top: 10px;
+  animation: fade 2s infinite;
+}
+
+#intro a {
+  margin-top: 30px;
+  padding: 14px 26px;
+  background: white;
+  color: #ff6b81;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  animation: pulse 1.5s infinite;
+}
+
+/* ===== HEADER ===== */
+header {
+  padding: 30px 15px;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.heart {
+  color: pink;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  margin: 20px auto;
+  padding: 12px 22px;
+  background: black;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+}
+
+/* FOTO */
+.img {
+  margin: 20px auto;
+  width: 90%;
+  max-width: 400px;
+}
+
+.img img {
+  width: 100%;
+  border-radius: 16px;
+}
+
+.img span {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* GALERI */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 20px;
+}
+
+.gallery span {
+  font-size: 13px;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.15);
+  margin: 20px;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+/* FOOTER */
+footer {
+  padding: 20px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* ANIMASI */
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fade {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,255,255,.6); }
+  70% { box-shadow: 0 0 0 15px rgba(255,255,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div id="lockScreen">
+  <h1>🔐 Rahasia Kita</h1>
+  <p>Masukin password dulu ya</p>
+  <input type="password" id="password" placeholder="password..." />
+  <button onclick="cekPassword()">Buka 💖</button>
+  <p id="error"></p>
+</div>
+
+<!-- CONTENT -->
+<div id="content" style="display:none;">
+
+<section id="intro">
+  <h1>Hai Kamu 🤍</h1>
+  <p>Ada cerita kecil buat kamu</p>
+  <a href="#main">Geser ke bawah ↓</a>
+</section>
+
+<section id="main">
+
+<header>
+  <div class="badge">✨ Cerita Kita</div>
+  <h1>Kita Berdua <span class="heart">♥</span></h1>
+  <p>
+    Website kecil ini aku bikin khusus buat kamu.
+    Bukan yang paling sempurna, tapi niatnya 100% tulus.
+  </p>
+</header>
+
+<a class="btn" href="#galeri">Lihat Galeri Kita</a>
+
+<div class="img">
+  <img src="./foto-utama.jpg">
+  <span>Foto favorit 💖</span>
+</div>
+
+<div class="gallery" id="galeri">
+
+  <div class="img"><img src="./foto2.jpg"><span>bukan hanya lama tapi selamanya</span></div>
+  <div class="img"><img src="./foto3.jpg"><span>jangan pernah bosen ya</span></div>
+  <div class="img"><img src="./foto4.jpg"><span>maaf aku banyak kurangnya</span></div>
+  <div class="img"><img src="./foto5.jpg"><span>maaf akuu sering buat kamu kecewa</span></div>
+  <div class="img"><img src="./foto6.jpg"><span>akuuu sayangg kamuuu selama nyaaa🤍</span></div>
+</div>
+
+<section class="card">
+  <h2>Pesan Kecil</h2>
+  <p>halooo bocillll, makasiii yaaa kamuuu udahhh hadirrr dalamm hidupp akuu,makasiii jugaaaa kamuuu selaluu ngertiinnn akuuu, maafff kaloo effort akuuu gaaa sesempurnaa yang lain,I LOVE YOU PRINCESS AKU 🌱</p>
+</section>
+
+<footer>
+  <p>Dibuat dengan niat + kopi ☕</p>
+</footer>
+
+</section>
+</div>
+
+<script>
+function cekPassword() {
+  const passwordBenar = "11-06-25"; // GANTI DI SINI
+  const input = document.getElementById("password").value;
+
+  if (input === passwordBenar) {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("content").style.display = "block";
+  } else {
+    document.getElementById("error").innerText = "OON";
+  }
+}
+</script>
+
+</body>
+</html>
